@@ -1,0 +1,38 @@
+# Preinky - 3D Geography Game Project
+
+## Project Overview
+A 3D geography game where players place 4 cities on a blank globe to form a rectangular pattern. Cities are pre-selected to form near-rectangular shapes on the sphere, and players guess which city is most north/south/east/west.
+
+## Tech Stack
+- **Frontend**: TypeScript + Vite + WebGL
+- **Performance**: C++ with Emscripten (WebAssembly) for critical functions
+- **3D Math**: Custom spherical geometry + gl-matrix
+- **Rendering**: WebGL for 3D globe with texture mapping
+
+## 14-Day Implementation Plan
+1. **Days 1-2**: Project setup + WebGL foundations
+2. **Days 3-4**: Spherical mathematics (TypeScript)
+3. **Days 5-6**: 3D globe rendering with textures
+4. **Days 7-8**: City selection algorithm for rectangular patterns
+5. **Days 9-10**: WebAssembly integration for performance
+6. **Days 11-12**: Game mechanics and interaction
+7. **Days 13-14**: UI polish and optimization
+
+## Key Computational Geometry Challenges
+- Spherical rectangle detection on globe surface
+- Great circle distance calculations
+- Coordinate system conversions (lat/lng ↔ 3D ↔ screen)
+- Spatial queries for city selection
+- Edge case handling (poles, date line)
+
+## WebAssembly Candidates
+- Spherical distance calculations
+- City selection algorithms
+- Matrix transformations
+- Collision detection
+
+## Project Goals
+- Learn computational geometry through practical implementation
+- Gain experience with 3D rendering and WebGL
+- Explore WebAssembly for performance-critical code
+- Assess interest in computational geometry field
