@@ -3,7 +3,7 @@ import { mat4, vec3 } from 'gl-matrix';
 export class WebGLRenderer {
   private gl: WebGLRenderingContext;
   private program: WebGLProgram | null = null;
-  private sphereVAO: WebGLBuffer | null = null;
+  private sphereVertexBuffer: WebGLBuffer | null = null;
   private sphereIndexBuffer: WebGLBuffer | null = null;
   private sphereVertexCount: number = 0;
 
@@ -180,8 +180,8 @@ export class WebGLRenderer {
     this.sphereVertexCount = indices.length;
 
     // Create VAO
-    this.sphereVAO = this.gl.createBuffer();
-    this.gl.bindBuffer(this.gl.ARRAY_BUFFER, this.sphereVAO);
+    this.sphereVertexBuffer = this.gl.createBuffer();
+    this.gl.bindBuffer(this.gl.ARRAY_BUFFER, this.sphereVertexBuffer);
     this.gl.bufferData(
       this.gl.ARRAY_BUFFER,
       new Float32Array(vertices),
@@ -212,12 +212,13 @@ export class WebGLRenderer {
   }
 
   public render(mvpMatrix: mat4, modelMatrix: mat4) {
-    if (!this.program || !this.sphereVAO || !this.sphereIndexBuffer) return;
+    if (!this.program || !this.sphereVertexBuffer || !this.sphereIndexBuffer)
+      return;
 
     this.gl.useProgram(this.program);
 
     // Set up vertex attributes
-    this.gl.bindBuffer(this.gl.ARRAY_BUFFER, this.sphereVAO);
+    this.gl.bindBuffer(this.gl.ARRAY_BUFFER, this.sphereVertexBuffer);
     this.gl.enableVertexAttribArray(this.positionLocation);
     this.gl.vertexAttribPointer(
       this.positionLocation,
