@@ -141,8 +141,8 @@ export class WebGLRenderer {
   }
 
   private createSphere() {
-    const segments = 32;
-    const rings = 16;
+    const segments = 32 * 4;
+    const rings = 16 * 4;
     const vertices: number[] = [];
     const normals: number[] = [];
     const indices: number[] = [];
