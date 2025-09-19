@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Package files
+package-lock.json
+yarn.lock
+
+# WebAssembly
+wasm/*.wasm
+wasm/*.js
+wasm/*.wasm.map
+
+# Logs
+*.log
+
+# Coverage
+coverage/
+
+# TypeScript build info
+*.tsbuildinfo

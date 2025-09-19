@@ -19,11 +19,13 @@ A 3D geography game where players place 4 cities on a blank globe to form rectan
 ### Installation
 
 1. Install dependencies:
+
 ```bash
 npm install
 ```
 
 2. Start development server:
+
 ```bash
 npm run dev
 ```

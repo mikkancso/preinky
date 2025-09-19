@@ -1,93 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Preinky - 3D Geography Game</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      background: #000;
-      font-family: 'Arial', sans-serif;
-      overflow: hidden;
-    }
-    
-    #gameContainer {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-    }
-    
-    #gameCanvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-    
-    #ui {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 10;
-    }
-    
-    #ui > * {
-      pointer-events: auto;
-    }
-    
-    .control-panel {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      background: rgba(0, 0, 0, 0.8);
-      color: white;
-      padding: 15px;
-      border-radius: 8px;
-      font-size: 14px;
-    }
-    
-    .submit-btn {
-      position: absolute;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #4CAF50;
-      color: white;
-      border: none;
-      padding: 15px 30px;
-      font-size: 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-    
-    .submit-btn:hover {
-      background: #45a049;
-    }
-    
-    .submit-btn:disabled {
-      background: #666;
-      cursor: not-allowed;
-    }
-  </style>
-</head>
-<body>
-  <div id="gameContainer">
-    <canvas id="gameCanvas"></canvas>
-    <div id="ui">
-      <div class="control-panel">
-        <h3>Preinky Geography Game</h3>
-        <p>Place cities to form rectangular patterns on the globe!</p>
-        <div id="score">Score: 0</div>
-        <div id="instructions">Click and drag to rotate the globe</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preinky - 3D Geography Game</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+        font-family: 'Arial', sans-serif;
+        overflow: hidden;
+      }
+
+      #gameContainer {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+      }
+
+      #gameCanvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      #ui {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      #ui > * {
+        pointer-events: auto;
+      }
+
+      .control-panel {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+
+      .submit-btn {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #4caf50;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .submit-btn:hover {
+        background: #45a049;
+      }
+
+      .submit-btn:disabled {
+        background: #666;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="gameContainer">
+      <canvas id="gameCanvas"></canvas>
+      <div id="ui">
+        <div class="control-panel">
+          <h3>Preinky Geography Game</h3>
+          <p>Place cities to form rectangular patterns on the globe!</p>
+          <div id="score">Score: 0</div>
+          <div id="instructions">Click and drag to rotate the globe</div>
+        </div>
+        <button id="submitBtn" class="submit-btn">Submit Answer</button>
       </div>
-      <button id="submitBtn" class="submit-btn">Submit Answer</button>
     </div>
-  </div>
-  <script type="module" src="/src/main.ts"></script>
-</body>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
