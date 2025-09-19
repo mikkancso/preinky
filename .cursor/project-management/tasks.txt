@@ -1,0 +1,24 @@
+# Upcoming tasks
+
+1. Fix find rectangular cities, so that it doesn't have a `targetRect` parameter. 
+It should instead work like this:
+- randomize the order of cities in the input array
+- select a candidate for the first city (city A) starting from the first index in the 
+randomized array
+- check if there are other cities with a similar latitude (within a certain threshold)
+    - if not, then restart with a new candidate for city A
+    - if there are such cities, select the first one (city B)
+- check if there are other cities with a similar longitude (within a certain threshold)
+    - if not, then restart with a new candidate for city A
+    - if there are such candidate cities (city C), then for do this for each of them:
+        - check if there is any city located with a similar latitude as city C and 
+          a similar longitude as city B (within the threshold).
+            - if there is, we found our city C and D, and we have the four cities.
+            - if not, continue through the candidates for city C. If no candidates yield
+            a city D, then restart the process with a new candidate for city B.
+
+2. Use actual data for drawing landmasses and oceans to mimic Earth precisely.
+
+3. Draw cities from the challenge as small black disks sitting on the surface of the globe.
+
+4. Make sure the lighting is positioned in a way that cities are in daylight.
