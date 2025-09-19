@@ -1,7 +1,7 @@
 import { mat4 } from 'gl-matrix';
 import { WebGLRenderer } from '../rendering/WebGLRenderer';
 import { Camera } from '../core/Camera';
-import { SphericalMath, LatLng } from '../geometry/SphericalMath';
+import { SphericalMath } from '../geometry/SphericalMath';
 
 export interface City {
   name: string;
