@@ -1,4 +1,4 @@
-import { mat4, vec3 } from 'gl-matrix';
+import { mat4 } from 'gl-matrix';
 
 export class WebGLRenderer {
   private gl: WebGLRenderingContext;
@@ -13,8 +13,6 @@ export class WebGLRenderer {
   private normalLocation: number = -1;
   private mvpMatrixLocation: WebGLUniformLocation | null = null;
   private modelMatrixLocation: WebGLUniformLocation | null = null;
-  private viewMatrixLocation: WebGLUniformLocation | null = null;
-  private projectionMatrixLocation: WebGLUniformLocation | null = null;
 
   constructor(gl: WebGLRenderingContext) {
     this.gl = gl;
