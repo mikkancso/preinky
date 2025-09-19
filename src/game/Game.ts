@@ -129,16 +129,22 @@ export class Game {
   }
 
   private generateNewChallenge() {
-    // Generate a random spherical rectangle
-    const targetRect = this.sphericalMath.generateRandomSphericalRectangle();
-
-    // Find cities that fit this rectangle
+    // Find cities that form a rectangular pattern
     const selectedCities = this.sphericalMath.findRectangularCities(
-      this.citiesDatabase,
-      targetRect
+      this.citiesDatabase
     );
 
     if (selectedCities && selectedCities.length === 4) {
+      // Calculate the bounding rectangle from the selected cities
+      const lats = selectedCities.map(city => city.lat);
+      const lngs = selectedCities.map(city => city.lng);
+      const targetRect = {
+        north: Math.max(...lats),
+        south: Math.min(...lats),
+        east: Math.max(...lngs),
+        west: Math.min(...lngs),
+      };
+
       this.gameState.currentChallenge = selectedCities;
       this.gameState.targetRectangle = targetRect;
       this.gameState.playerCities = [...selectedCities]; // Copy for player manipulation

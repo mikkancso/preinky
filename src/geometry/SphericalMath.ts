@@ -14,6 +14,8 @@ export interface SphericalRectangle {
 
 export class SphericalMath {
   private static readonly EARTH_RADIUS = 1.0; // Normalized radius for our globe
+  private static readonly LATITUDE_THRESHOLD = 15.0; // degrees
+  private static readonly LONGITUDE_THRESHOLD = 15.0; // degrees
 
   /**
    * Convert latitude/longitude to 3D coordinates on a unit sphere
@@ -138,55 +140,60 @@ export class SphericalMath {
    * Find cities that form a near-rectangular pattern
    */
   public findRectangularCities(
-    cities: Array<{ name: string; lat: number; lng: number }>,
-    targetRect: SphericalRectangle
+    cities: Array<{ name: string; lat: number; lng: number }>
   ): Array<{ name: string; lat: number; lng: number }> | null {
-    // Filter cities within the target rectangle
-    const candidates = cities.filter(city =>
-      this.isPointInSphericalRectangle(city.lat, city.lng, targetRect)
-    );
+    if (cities.length < 4) return null;
 
-    if (candidates.length < 4) return null;
+    // Randomize the order of cities
+    const shuffledCities = [...cities].sort(() => Math.random() - 0.5);
 
-    // Simple heuristic: find cities closest to the corners of the rectangle
-    const corners = [
-      { lat: targetRect.north, lng: targetRect.west }, // NW
-      { lat: targetRect.north, lng: targetRect.east }, // NE
-      { lat: targetRect.south, lng: targetRect.west }, // SW
-      { lat: targetRect.south, lng: targetRect.east }, // SE
-    ];
+    // Try each city as candidate A
+    for (let i = 0; i < shuffledCities.length; i++) {
+      const cityA = shuffledCities[i];
 
-    const selectedCities: Array<{ name: string; lat: number; lng: number }> =
-      [];
-
-    for (const corner of corners) {
-      let closestCity = candidates[0];
-      let minDistance = this.greatCircleDistance(
-        corner.lat,
-        corner.lng,
-        closestCity.lat,
-        closestCity.lng
+      // Find cities with similar latitude to city A
+      const citiesWithSimilarLat = shuffledCities.filter(
+        city =>
+          city !== cityA &&
+          Math.abs(city.lat - cityA.lat) <= SphericalMath.LATITUDE_THRESHOLD
       );
 
-      for (const city of candidates) {
-        const distance = this.greatCircleDistance(
-          corner.lat,
-          corner.lng,
-          city.lat,
-          city.lng
+      if (citiesWithSimilarLat.length === 0) continue;
+
+      // Try each city with similar latitude as city B
+      for (const cityB of citiesWithSimilarLat) {
+        // Find cities with similar longitude to city A
+        const citiesWithSimilarLng = shuffledCities.filter(
+          city =>
+            city !== cityA &&
+            city !== cityB &&
+            Math.abs(city.lng - cityA.lng) <= SphericalMath.LONGITUDE_THRESHOLD
         );
-        if (distance < minDistance) {
-          minDistance = distance;
-          closestCity = city;
+
+        if (citiesWithSimilarLng.length === 0) continue;
+
+        // Try each city with similar longitude as city C
+        for (const cityC of citiesWithSimilarLng) {
+          // Find city D: similar latitude to city C and similar longitude to city B
+          const cityD = shuffledCities.find(
+            city =>
+              city !== cityA &&
+              city !== cityB &&
+              city !== cityC &&
+              Math.abs(city.lat - cityC.lat) <=
+                SphericalMath.LATITUDE_THRESHOLD &&
+              Math.abs(city.lng - cityB.lng) <=
+                SphericalMath.LONGITUDE_THRESHOLD
+          );
+
+          if (cityD) {
+            // Found our rectangle! Return the four cities
+            return [cityA, cityB, cityC, cityD];
+          }
         }
       }
-
-      selectedCities.push(closestCity);
-      // Remove selected city from candidates to avoid duplicates
-      const index = candidates.indexOf(closestCity);
-      if (index > -1) candidates.splice(index, 1);
     }
 
-    return selectedCities.length === 4 ? selectedCities : null;
+    return null;
   }
 }
