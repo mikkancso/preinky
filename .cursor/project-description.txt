@@ -1,0 +1,40 @@
+## Project Overview
+A 3D geography game where players place 4 cities on a blank globe to form a rectangular pattern. 
+Cities are pre-selected to form near-rectangular shapes on the sphere, and players guess which city
+is most north/south/east/west.
+
+## High-level flow of the game
+### 1. Render the challenge
+When the player starts the game, a challenge is loaded. The end result is a view of the globe 
+from directly above. We render the globe with oceans, seas and land, and also with country borders,
+potentially also with some terrain like mountains, etc.
+The challenge is made up of four cities that have locations in a near-rectangular shape on the globe.
+We render an outer rectangle and an inner rectangle, with the property of all cities being located
+between the two rectangles. We mark this area on the map ("a rectangular strip") with a slightly 
+transparent red color. The starting viewpoint is exactly above the center of this rectangle.
+
+We also place the cities on the globe as small black disks. We do not render them in their exact 
+location, though. Let's define the "target area" as the corners of the "rectangular strip". This
+target area is in itself a rectangle, one of its nodes is the node of the outer rectangle, 
+another node is the node of the inner rectangle.
+We divide the target area in four quarters: NorthEast (NE), NorthWest (NW), SouthEast (SE), 
+SouthWest (SW). We place the cities in the middle of one quarter in their respective target areas.
+We do this in a way that one of the two Northern cities will be placed in a Northern quarter,
+and the other in a Southern quarter. Similarly, one of the two Western cities will be placed
+in a Western quarter, the other in an Eastern quarter, and so on.
+
+### 2. Gameplay
+We render 4 buttons on the 4 sides of the rectangular strip. Clicking on the Northern button will
+flip the position of two Northern cities, i.e. the one that was located in a Northern quarter will
+be moved to a Southern quarter, and the other city will be moved to a Northern quarter. The other
+buttons will work similarly to this.
+The user's task is to decide which of the two Northern cities is actually located more to the North,
+and adjust the game's state to reflect reality. And do the same for the other 3 sides of the 
+rectangular strip, as well.
+
+Once the player is happy with their choices, they click on the Submit button, and we transition
+into the next phase of the game.
+
+### 3. Render the result
+We render the true location of the four cities, and render the number of correct choices the player
+made.
