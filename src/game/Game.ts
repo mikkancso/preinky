@@ -176,7 +176,7 @@ export class Game {
       const deltaX = e.clientX - lastMouseX;
       const deltaY = e.clientY - lastMouseY;
 
-      this.camera.orbit(deltaX * 0.01, deltaY * 0.01);
+      this.camera.orbit(deltaX * 0.01 * -1, deltaY * 0.01);
 
       lastMouseX = e.clientX;
       lastMouseY = e.clientY;
