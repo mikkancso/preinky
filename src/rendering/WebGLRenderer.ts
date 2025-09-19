@@ -4,6 +4,7 @@ export class WebGLRenderer {
   private gl: WebGLRenderingContext;
   private program: WebGLProgram | null = null;
   private sphereVertexBuffer: WebGLBuffer | null = null;
+  private sphereNormalBuffer: WebGLBuffer | null = null;
   private sphereIndexBuffer: WebGLBuffer | null = null;
   private sphereVertexCount: number = 0;
 
@@ -189,8 +190,8 @@ export class WebGLRenderer {
     );
 
     // Create normal buffer
-    const normalBuffer = this.gl.createBuffer();
-    this.gl.bindBuffer(this.gl.ARRAY_BUFFER, normalBuffer);
+    this.sphereNormalBuffer = this.gl.createBuffer();
+    this.gl.bindBuffer(this.gl.ARRAY_BUFFER, this.sphereNormalBuffer);
     this.gl.bufferData(
       this.gl.ARRAY_BUFFER,
       new Float32Array(normals),
@@ -212,7 +213,12 @@ export class WebGLRenderer {
   }
 
   public render(mvpMatrix: mat4, modelMatrix: mat4) {
-    if (!this.program || !this.sphereVertexBuffer || !this.sphereIndexBuffer)
+    if (
+      !this.program ||
+      !this.sphereVertexBuffer ||
+      !this.sphereNormalBuffer ||
+      !this.sphereIndexBuffer
+    )
       return;
 
     this.gl.useProgram(this.program);
@@ -230,10 +236,7 @@ export class WebGLRenderer {
     );
 
     // Set up normal attributes
-    this.gl.bindBuffer(
-      this.gl.ARRAY_BUFFER,
-      this.gl.getParameter(this.gl.ARRAY_BUFFER_BINDING)
-    );
+    this.gl.bindBuffer(this.gl.ARRAY_BUFFER, this.sphereNormalBuffer);
     this.gl.enableVertexAttribArray(this.normalLocation);
     this.gl.vertexAttribPointer(
       this.normalLocation,
